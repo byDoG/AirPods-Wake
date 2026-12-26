@@ -1,0 +1,8 @@
+bin/
+release/
+*.user
+*.suo
+*.pdb
+*.etl
+*.log
+.vs/
