@@ -29,3 +29,9 @@ AirPods Wake — маленькая портативная утилита для
 - На проверенной конфигурации Windows 10 19045 + AirPods Pro 1 + LinQ BLV50 v0.5 прошла диктовку ChatGPT, голосовые WhatsApp и реальный двусторонний звонок. Остальные конфигурации требуют проверки.
 
 Это не способ получить высококачественное стерео и встроенный микрофон одновременно. Инструкция, FAQ и результаты исследования находятся в репозитории.
+
+## v0.5.4 maintenance update / Обновление
+
+Improved Startup shortcut verification after relocating the portable EXE. Normalized paths, combined read-back and bounded retries; actual updated shortcut verified on the reference PC. No change to the audio algorithm.
+
+Улучшена проверка ярлыка автозагрузки после переноса EXE, в том числе на другой диск. Нормализация пути, единая проверка и ограниченный повтор чтения. Новый ярлык проверен на тестовом ПК. Звуковой алгоритм не менялся.

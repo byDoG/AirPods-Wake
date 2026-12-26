@@ -5,7 +5,7 @@ $csc=Join-Path $framework 'csc.exe'
 if(!(Test-Path -LiteralPath $csc)){throw '64-bit .NET Framework compiler not found.'}
 $bin=Join-Path $r 'bin'
 [void](New-Item -ItemType Directory -Path $bin -Force)
-$exe=Join-Path $bin 'AirPods_Wake_v0.5.3.exe'
+$exe=Join-Path $bin 'AirPods_Wake_v0.5.4.exe'
 $ico=Join-Path $bin 'AirPodsWake.ico'
 $common=@('/nologo','/target:winexe','/main:TrayProgram','/platform:x64','/optimize+','/codepage:65001','/reference:System.Windows.Forms.dll','/reference:System.Drawing.dll',("/out:"+$exe),(Join-Path $r 'src\AudioCore.cs'),(Join-Path $r 'src\TraySwitch.cs'),(Join-Path $r 'src\Localization.cs'),(Join-Path $r 'src\AssemblyInfo.cs'),(Join-Path $r 'src\StartupLink.cs'))
 & $csc @common

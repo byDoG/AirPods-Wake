@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.4 - startup verification resilience
+
+- Normalize shortcut paths and resolve long path names; use the current process executable path.
+- Verify target, working directory, ownership and arguments in one read with a bounded retry after saving.
+- Extend isolated probes to paths containing spaces, #, Unicode, and direct executable links.
+- Actual startup link verified after launching the updated EXE from a relocated folder.
+- No change to audio wake logic.
+
 ## 0.5.3 - portable startup repair
 
 - Automatically refresh the existing owned Startup shortcut after launching the portable EXE from a new path.

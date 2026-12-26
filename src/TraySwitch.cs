@@ -156,10 +156,10 @@ internal sealed class TrayController:ApplicationContext {
   startup=new ToolStripMenuItem(T("Запуск с Windows","Start with Windows"));
   startup.Checked=StartupLink.Exists();
   menu.Opening+=(s,e)=>{startup.Checked=StartupLink.Exists();};
-  startup.Click+=(s,e)=>{try{bool enable=!StartupLink.Exists();StartupLink.Set(enable);startup.Checked=StartupLink.Exists();Notify(enable?T("Ярлык автозагрузки добавлен.","Startup shortcut added."):T("Ярлык автозагрузки удалён.","Startup shortcut removed."));}catch(Exception ex){Notify(T("Не удалось изменить ярлык автозагрузки.","Could not change startup shortcut.")+" "+ex.Message);}};
+  startup.Click+=(s,e)=>{try{bool enable=!StartupLink.Exists();StartupLink.Set(enable);startup.Checked=StartupLink.Exists();Notify(enable?T("Ярлык автозагрузки добавлен.","Startup shortcut added."):T("Ярлык автозагрузки удалён.","Startup shortcut removed."));}catch(Exception ex){startup.Checked=StartupLink.Exists();Notify(T("Не удалось изменить ярлык автозагрузки.","Could not change startup shortcut.")+" "+ex.Message);}};
   menu.Items.Add(automatic);menu.Items.Add(talk);menu.Items.Add(music);menu.Items.Add(new ToolStripSeparator());menu.Items.Add(startup);menu.Items.Add(new ToolStripSeparator());menu.Items.Add(exit);
   tray=new NotifyIcon{Icon=autoIcon,Text="AirPods Wake",Visible=true,ContextMenuStrip=menu};
-   try{StartupLink.RepairExisting();}catch(Exception ex){Notify(T("Не удалось изменить ярлык автозагрузки.","Could not change startup shortcut.")+" "+ex.Message);}
+   try{StartupLink.RepairExisting();}catch(Exception ex){startup.Checked=StartupLink.Exists();Notify(T("Не удалось изменить ярлык автозагрузки.","Could not change startup shortcut.")+" "+ex.Message);}
   tray.MouseUp+=(s,e)=>{if(e.Button==MouseButtons.Left&&!menu.Visible){menu.Show(Cursor.Position);SetForegroundWindow(menu.Handle);}};
   timer=new System.Windows.Forms.Timer{Interval=150};timer.Tick+=(s,e)=>Tick();
   Select(TrayMode.Auto);timer.Start();Tick();

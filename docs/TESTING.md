@@ -34,3 +34,7 @@ The user confirmed v0.5.1 launches and exercised manual mode behavior. The v0.5.
 ## 0.5.3 update
 
 The isolated shortcut probe moved a real copy of the executable to a new folder, repaired target and working directory, checked idempotency, verified no opt-in creation, and checked foreign-link protection. The actual user Startup folder was not modified during the test. After the user started v0.5.3, the actual existing Startup link was read back and confirmed to target the running v0.5.3 executable with the correct working directory. Moving the live user EXE to another folder and rebooting has not yet been tested.
+
+## 0.5.4 update
+
+After relocating v0.5.3 to another volume, the user saw a shortcut verification warning. Read-back confirmed the real shortcut correctly targeted the running executable and working directory. Repeated isolated checks using the relocated target passed; the transient warning was not reproduced. v0.5.4 uses normalized long paths, one combined shortcut snapshot and bounded verification retries. The expanded isolated tests and existing audio/localization probes passed. The user confirmed v0.5.4 worked after launching from the relocated folder; read-back verified the actual Startup link pointed to the running v0.5.4 EXE with the correct working directory. Reboot after this update remains unverified.

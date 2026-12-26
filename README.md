@@ -52,7 +52,7 @@ On Windows with the in-box .NET Framework 4.x compiler, open PowerShell in this 
 .\Build.ps1
 ```
 
-The build produces `bin/AirPods_Wake_v0.5.3.exe` and an icon preview, then runs read-only logic and localization probes. No third-party packages are required. v0.5.1 starts normally on the test PC; v0.5.2 adds optional startup and restores manual output routing when returning to Auto. v0.5.2 was confirmed after reboot with voice input and Stereo return. v0.5.3 adds automatic shortcut repair; the isolated relocation probe passed, the existing Startup link was verified to update to v0.5.3 on launch.
+The build produces `bin/AirPods_Wake_v0.5.4.exe` and an icon preview, then runs read-only logic and localization probes. No third-party packages are required. v0.5.1 starts normally on the test PC; v0.5.2 adds optional startup and restores manual output routing when returning to Auto. v0.5.2 was confirmed after reboot with voice input and Stereo return. v0.5.3 adds automatic shortcut repair; the isolated relocation probe passed, the existing Startup link was verified to update to v0.5.3 on launch. v0.5.4 improves shortcut verification after relocating to paths on another volume; the running EXE and actual link were verified after the update. Audio behavior is unchanged.
 
 ## Privacy and limitations
 
